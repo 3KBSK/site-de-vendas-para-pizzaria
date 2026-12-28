@@ -1,182 +1,241 @@
-/* Paleta tirada do selo da Brothers, na mesma ordem dele: preto por fora, verde no aro, creme no miolo,
-   faixa vermelha e filete dourado. Cada cor tem uma função:
-   vermelho = pedir | dourado = preço e escolha | verde = WhatsApp, promoção, item na sacola | creme = mapa */
+/* Paleta da casa: #1C382C verde fundo, #38251C massa, #B80012 molho, #00B869 manjericão.
+   Vermelho = pedir. Verde vivo = está no carrinho e WhatsApp. Verde fundo = topo, promoção e rodapé. */
 :root{
-  --bg:#100E0B;--surface:#1C1814;--raised:#2B2520;--raised-h:#39312A;
-  --text:#F4F1EB;--text2:#B8AFA3;--line:rgba(244,241,235,.12);
-  --red:#D0111A;--red-h:#B21010;--gold:#F5CB55;--green:#0F4818;--green-h:#175C23;--green-d:#0A330F;
-  --cream:#EFE8D9;--ink:#2C110D;
-  --r-ctl:10px;--r-card:14px;--ease:cubic-bezier(.22,1,.36,1)
+  --bg:#140E0B;--brown:#38251C;--brown-h:#4A3327;--green:#1C382C;--red:#B80012;--red-h:#9C000F;--live:#00B869;--on-live:#0C1F17;
+  --text:#F4F1EB;--text2:#CBBDB0;--line:rgba(244,241,235,.12);--ink:#38251C;--ink2:#6B5649;--cream:#EFE8D9;
+  --r-ctl:12px;--r-card:18px;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --safe:env(safe-area-inset-bottom,0px)
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--spring:linear(0,.32 7%,.9 16%,1.13 24%,1.17 28%,1.08 38%,.98 48%,.96 54%,1 72%,1.01 82%,1)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 Roboto,system-ui,sans-serif}
-body:has(.bar:not([hidden])){padding-bottom:76px;background:var(--bg)}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 h2,h3{font-weight:500;text-wrap:balance}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:var(--r-ctl)}
+h2{font-size:28px;line-height:1.2}
+h2:focus{outline:0}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:var(--r-ctl)}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:var(--r-ctl);z-index:10}
 .skip:focus{top:12px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.sub{color:var(--text2);margin-top:4px}
+.sub:empty{display:none}
 
-/* Botões */
-.btn-red,.btn-ghost,.btn-sm,.add,.bag .q button{border-radius:var(--r-ctl);transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.btn-red:active,.btn-ghost:active,.btn-sm:active,.add:active,.bag .q button:active{transform:scale(.98)}
-.btn-red,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;font-size:18px;font-weight:500;text-decoration:none;text-align:center}
-.btn-red{background:var(--red)}
+/* Botão elástico: amassa no toque e volta como mola. Só transform, que não pesa */
+.elastic{transition:transform .7s var(--spring),background-color .15s var(--ease)}
+.elastic:active{transform:scale(1.05,.9);transition-duration:.08s}
+.btn-red,.btn-cream{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:var(--r-ctl);font-size:18px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn-red{background:var(--red);color:var(--text)}
 .btn-red:hover{background:var(--red-h)}
-.btn-ghost{background:var(--green)}
-.btn-ghost:hover{background:var(--green-h)}
-.btn-sm{min-height:44px;padding:8px 16px;background:var(--raised)}
+.btn-cream{min-height:44px;padding:8px 16px;font-size:16px;background:var(--text);color:var(--ink)}
+.btn-cream:hover{background:var(--cream)}
+.btn-text{min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px}
+.boing{animation:boing .9s var(--spring) .25s backwards}
+@keyframes boing{from{transform:scale(.7)}to{transform:none}}
 
-/* Cabeçalho */
-.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:4px solid var(--green)}
-.top-in{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+/* Topo com os setores: o cartão claro desliza até o setor em que a pessoa está */
+.top{position:sticky;top:0;z-index:5;background:var(--green)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px}
 .brand{flex:none}
-.brand img{width:56px;height:56px;object-fit:contain}
-.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:var(--r-ctl);padding:0 16px;min-height:48px;color:var(--text2)}
-.search:focus-within{outline:2px solid var(--gold)}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit}
-.search input::placeholder{color:var(--text2)}
-.cart-pill{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:var(--r-ctl);background:var(--bg);text-decoration:none}
-.cart-pill .n{min-width:12px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.brand img{width:48px;height:48px;object-fit:contain}
+.nav{position:relative;flex:1;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav .slide{position:absolute;inset:0 auto 0 0;width:25%;border-radius:var(--r-ctl);background:rgba(244,241,235,.16);transform:translateX(calc(var(--i,0)*100%));transition:transform .5s var(--ease)}
+.nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:12px;line-height:16px;text-decoration:none;white-space:nowrap;color:#D5DDD5}
+.nav a[aria-current]{color:var(--text);font-weight:500}
+.nav .n{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--live);color:var(--on-live);font-size:12px;line-height:18px;font-weight:500;text-align:center}
+.nav .n[hidden]{display:none}
 
-/* Abertura: logo, pedido e contato sobre a foto da loja */
-.hero{background:var(--bg) linear-gradient(rgba(16,14,11,.66),rgba(16,14,11,.66));background-image:linear-gradient(rgba(16,14,11,.66),rgba(16,14,11,.66)),url(https://static.expressodelivery.com.br/imagens/backgrounds/622355/Expresso-Delivery_cccae75283e462bbabbcaee997da23de.png);background-size:cover;background-position:center;padding:132px 16px 32px;text-align:center;position:relative;overflow:hidden}
+/* Abertura */
+.hero{background:var(--bg) linear-gradient(rgba(20,14,11,.64),rgba(20,14,11,.64));background-image:linear-gradient(rgba(20,14,11,.64),rgba(20,14,11,.64)),url(assets/fundo.webp);background-size:cover;background-position:center;padding:132px 16px 32px;text-align:center;position:relative;overflow:hidden}
 .hero>*{position:relative}
 .hero .seal{width:min(252px,70vw);height:auto;margin:0 auto;pointer-events:none}
-/* pizza da própria foto da loja, recortada em círculo; gira com o dedo, com a rolagem e com o teclado */
-.hero .spin{--d:300px;position:absolute;top:-56px;right:-64px;width:var(--d);height:var(--d);border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+/* pizza da foto da loja; gira com o dedo, com a rolagem e com o teclado */
+.hero .spin{--d:300px;position:absolute;top:-56px;right:-64px;width:var(--d);height:var(--d);border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .hero .spin:active{cursor:grabbing}
 .hero .spin:focus-visible{outline-offset:-8px;border-radius:50%}
-.spin i{display:block;width:100%;height:100%;border-radius:50%;background:url(https://static.expressodelivery.com.br/imagens/backgrounds/622355/Expresso-Delivery_cccae75283e462bbabbcaee997da23de.png) no-repeat;background-size:calc(var(--d)*1.7238) auto;background-position:calc(var(--d)*-.0568) calc(var(--d)*-.0513);will-change:transform}
-.hero .cta{max-width:440px;margin:24px auto 0;display:grid;gap:12px}
+.spin i{display:block;width:100%;height:100%;background:url(assets/pizza.webp) center/100% no-repeat;will-change:transform}
+.hero .cta{margin-top:24px}
+.hero .btn-red{min-width:220px}
 .hero ul{list-style:none;margin:16px auto 0;display:grid;justify-content:center}
 .hero li,.hero li a{display:flex;align-items:center;gap:8px;min-height:44px}
 .hero li a{text-underline-offset:4px;text-decoration-color:var(--text2)}
 
-/* Promoção: a borda serrilhada é a do selo da logo e só aparece aqui */
-.promo{--z:8px;margin-top:32px;background:var(--green);padding:32px 24px;display:grid;gap:20px;
-  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--z)*2) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*2) 51% repeat-x;
-  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--z)*2) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*2) 51% repeat-x}
-.promo h2{font-size:24px;line-height:1.25}
-.promo small{display:block;margin-top:4px;font-size:14px}
-.promo .prices{display:grid;gap:12px}
-.promo .p{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.promo .p b{font-size:28px;line-height:1.15;font-weight:500;color:var(--gold);white-space:nowrap}
+/* Promoções: cartões que deslizam com o dedo, sem JavaScript */
+.promos{padding-top:40px}
+.deals{display:flex;gap:12px;margin:20px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.deals::-webkit-scrollbar{display:none}
+.deal{position:relative;flex:0 0 min(86%,420px);scroll-snap-align:start;overflow:hidden;border-radius:var(--r-card);padding:20px;min-height:208px;display:flex;flex-direction:column;align-items:flex-start;background:var(--green)}
+.deal.hot{background:var(--red)}
+.deal .food{position:absolute;right:-72px;top:50%;width:212px;height:212px;margin-top:-106px;border-radius:50%;overflow:hidden}
+.deal .food img{width:100%;height:100%;object-fit:cover}
+.deal .food .zoom{transform:scale(1.14)}
+.deal h3{position:relative;font-size:18px;line-height:1.3;max-width:132px}
+.deal .big{position:relative;font-size:36px;line-height:1.1;font-weight:500;letter-spacing:-.01em;margin:8px 0 16px;white-space:nowrap}
+.deal .btn-cream{position:relative;margin-top:auto}
 
-.notice{margin-top:16px;font-size:14px;color:var(--text2)}
-
-/* Categorias */
-.cats{display:flex;gap:12px;overflow-x:auto;margin-top:24px;padding:4px;margin-inline:-4px;scrollbar-width:thin}
-.chip{flex:none;width:152px;display:flex;flex-direction:column;border-radius:var(--r-card);border:2px solid transparent;background:var(--surface);overflow:hidden;text-align:left;font-weight:500;line-height:1.25;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
-.chip img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.chip span{padding:12px}
-.chip[aria-pressed="true"]{border-color:var(--gold)}
-.chip:hover{background:var(--raised)}
+/* Cardápio: vidro fosco. O desfoque já vem pronto numa imagem de 1 KB,
+   então o celular não calcula blur a cada rolagem */
+.menu{position:relative;margin-top:40px;padding:40px 0 56px;isolation:isolate}
+.menu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),rgba(20,14,11,.5) 160px,rgba(20,14,11,.5) calc(100% - 160px),var(--bg)),url(assets/fundo-blur.webp) center/100% 100%}
+.glass,.chip,.card{background:rgba(56,37,28,.72);border:1px solid rgba(244,241,235,.13);box-shadow:inset 0 1px 0 rgba(244,241,235,.1)}
+.cats{display:flex;gap:12px;overflow-x:auto;margin:20px -16px 0;padding:4px 16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;width:136px;display:flex;flex-direction:column;border-radius:var(--r-card);padding:6px;text-align:left;font-size:14px;font-weight:500;line-height:1.25}
+.chip img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.chip span{padding:8px 6px 4px}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
 .sec{margin-top:32px}
-.sec h2{font-size:28px;line-height:1.2}
-.sec>p{color:var(--text2);margin-top:4px}
-.sec>p:empty{display:none}
-
-/* Cardápio: todo item usa o mesmo cartão, com ou sem foto própria */
-.grid{display:grid;gap:12px;margin-top:20px;grid-template-columns:1fr}
-.card{background:var(--surface);border-radius:var(--r-card);padding:16px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}
+.sec h3{font-size:22px;line-height:1.25}
+.grid{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
+.card{border-radius:var(--r-card);padding:16px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}
 .card .ph img{width:88px;height:88px;object-fit:cover;border-radius:50%}
 .card.gen .ph img{object-fit:contain}
 .card .body{display:flex;flex-direction:column;gap:4px}
-.card h3{font-size:18px;line-height:1.3}
-.card .desc,.card .size{color:var(--text2)}
-.card .size{font-size:14px}
-.card .foot{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.price{font-size:20px;line-height:1.2;font-weight:500;color:var(--gold);white-space:nowrap}
-.price small{display:block;font-size:14px;font-weight:400;color:var(--text2)}
-.add{min-height:44px;padding:8px 16px;background:var(--raised);font-weight:500}
-.add:hover{background:var(--raised-h)}
-.add.on{background:var(--green)}
-.add.on:hover{background:var(--green-h)}
-.empty{color:var(--text2);padding:16px 0 0}
-.grid .empty{grid-column:1/-1;padding:0}
-.empty a{color:var(--text);text-underline-offset:4px}
+.card h4{font-size:18px;line-height:1.3;font-weight:500}
+.card .desc{color:var(--text2)}
+/* botão à esquerda e preço à direita: o ícone do WhatsApp nunca cobre um botão */
+.card .foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:18px;line-height:1.2;font-weight:500;white-space:nowrap;text-align:right}
+.price b{font-weight:inherit}
+.price small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--text2)}
+.empty a{text-underline-offset:4px}
 
-/* Sacola no fim da página */
-.bag{margin-top:48px;background:var(--surface);border-radius:var(--r-card);padding:24px 20px}
-.bag h2{font-size:24px;line-height:1.25}
-.bag ul{list-style:none}
-.bag li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.bag li:last-child{border-bottom:0;padding-bottom:0}
-.bag li b{font-weight:500;white-space:nowrap}
-.bag .q{grid-column:1/-1;display:flex;align-items:center;gap:4px}
-.bag .q button{width:44px;height:44px;background:var(--raised);font-size:20px}
-.bag .q button:hover{background:var(--raised-h)}
-.bag .q span{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+/* Adicionar vira contador no mesmo lugar */
+.ctl{position:relative;width:136px;height:44px;flex:none}
+.ctl .add,.ctl .step{position:absolute;inset:0;border-radius:var(--r-ctl)}
+.ctl .add{background:var(--text);color:var(--ink);font-weight:500;transition:transform .5s var(--spring),opacity .15s,visibility 0s}
+.ctl .add:active{transform:scale(1.06,.86);transition-duration:.08s}
+.ctl.on .add{opacity:0;visibility:hidden;transform:scale(.7);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--live);color:var(--on-live);font-weight:500}
+.ctl .step{opacity:0;visibility:hidden;transform:scale(.5,.8);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
+.ctl.on .step{opacity:1;visibility:visible;transform:none;transition:transform .6s var(--spring),opacity .12s,visibility 0s}
+.step button{height:44px;font-size:22px;line-height:1;border-radius:var(--r-ctl);transition:transform .5s var(--spring)}
+.step button:active{transform:scale(.75);transition-duration:.08s}
+.step output{text-align:center;font-size:18px}
 
-.cookies{margin-top:16px;font-size:14px;color:var(--text2)}
-.cookies[hidden]{display:none}
-.cookies-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.cookies .btn-sm{color:var(--text)}
+/* Meu carrinho: a comanda da mesa */
+.bag{padding-top:40px}
+.ticket{margin-top:20px;border-radius:var(--r-card);background:var(--text);color:var(--ink);overflow:hidden}
+.ticket ul{list-style:none;padding:4px 20px}
+.ticket li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(56,37,28,.14)}
+.ticket li:last-child{border-bottom:0}
+.ticket li img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.ticket li p{font-weight:500;line-height:1.3}
+.ticket li small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}
+.ticket li>b{font-weight:500;white-space:nowrap}
+.ticket li .step{grid-column:2/-1;width:136px;border-radius:var(--r-ctl);background:var(--green);color:var(--text)}
+.sum{position:relative;padding:20px;border-top:2px dashed rgba(56,37,28,.3);background:var(--cream)}
+/* os dois picotes laterais da comanda */
+.sum::before,.sum::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.sum::before{left:-10px}.sum::after{right:-10px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.sum dt{color:var(--ink2)}
+.sum dd{text-align:right}
+.sum .tot{align-items:baseline;padding-top:12px}
+.sum .tot dt{color:var(--ink);font-weight:500}
+.sum .tot dd{white-space:nowrap;font-size:32px;line-height:1.1;font-weight:500}
+.sum p{font-size:14px;color:var(--ink2);margin-top:12px}
+.sum .btn-red{width:100%;margin-top:16px}
+.none{padding:32px 20px;display:grid;justify-items:center;gap:12px;text-align:center}
+.none svg{width:112px;height:112px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.none p{font-size:18px;font-weight:500}
+.none .btn-red{min-height:48px}
+.ticket [hidden]{display:none}
 
-/* Mapa: o miolo creme do selo. Ruas do OpenStreetMap, desenhadas nas cores da casa */
-.place{margin-top:48px}
-.place h2{font-size:28px;line-height:1.2}
+/* Mapa */
+.place{padding-top:56px}
 .map{position:relative;margin-top:20px;border-radius:var(--r-card);overflow:hidden;background:var(--cream)}
 .map img{width:100%;height:300px;object-fit:cover;object-position:56% 40%}
 .map .credit{position:absolute;right:0;top:0;padding:4px 8px;font-size:12px;line-height:16px;background:var(--cream);color:var(--ink);border-bottom-left-radius:8px}
-.place-info{background:var(--green-d);padding:24px 20px;display:grid;gap:16px}
+.place-info{background:var(--green);padding:24px 20px;display:grid;gap:16px}
 .place-info h3{font-size:20px;line-height:1.3}
 .place-info ul{list-style:none;display:grid;gap:12px}
-.place-info li{display:flex;gap:12px;align-items:flex-start}
-.place-info .ico{color:var(--gold);margin-top:2px}
-.btn-map{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 16px;border-radius:var(--r-ctl);background:var(--text);color:var(--ink);font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.btn-map:hover{background:var(--cream)}
-.btn-map:active{transform:scale(.98)}
+.place-info li{display:flex;gap:12px}
+.place-info .ico{margin-top:2px}
 
-footer.foot{margin-top:48px;background:var(--green-d);padding:32px 0;font-size:14px}
+.cookies{margin-top:24px;font-size:14px;color:var(--text2)}
+.cookies[hidden]{display:none}
+.cookies-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.btn-sm{min-height:44px;padding:8px 16px;border-radius:var(--r-ctl);background:var(--brown);color:var(--text)}
+.btn-sm:hover{background:var(--brown-h)}
+footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + var(--safe));font-size:14px}
 .foot .wrap{display:grid;gap:8px}
 .foot a{display:inline-block;padding:12px 0;margin-right:20px;text-underline-offset:4px}
 
-/* Barra fixa com total e pedido, visível quando há itens */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line)}
-.bar[hidden]{display:none}
-.bar-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.bar-in .info-t{display:flex;flex-direction:column;flex:none;text-decoration:none}
-.bar-in .info-t span{font-size:14px;color:var(--text2)}
-.bar-in .info-t b{font-size:20px;line-height:1.3;font-weight:500;color:var(--gold)}
-.bar-in .btn-red{flex:1 1 auto;max-width:360px;padding:12px 16px;white-space:nowrap}
+/* Barra do pedido: some quando o carrinho já está na tela */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--brown);border-top:1px solid var(--line);padding-bottom:var(--safe);transition:transform .35s var(--ease),visibility 0s}
+.bar.away{transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.bar-in{max-width:1200px;margin:0 auto;height:76px;padding:0 84px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+.bar .info-t{display:flex;flex-direction:column;text-decoration:none;white-space:nowrap}
+.bar .info-t span{font-size:14px;line-height:20px;color:var(--text2)}
+.bar .info-t b{font-size:18px;line-height:24px;font-weight:500}
+.bar .btn-red{justify-self:center;width:100%;max-width:320px;padding:12px 8px}
 
-.reveal{animation:rise .4s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* WhatsApp sempre no canto. A barra do pedido já deixa este espaço livre */
+.wa{position:fixed;z-index:7;right:16px;bottom:calc(12px + var(--safe));width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--live);color:var(--on-live);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.wa svg{width:28px;height:28px;fill:currentColor}
+.wa:focus-visible{border-radius:50%}
 
-@media (min-width:640px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .promo .prices{grid-template-columns:1fr 1fr;gap:32px}
-  .promo .p{display:grid;gap:4px;justify-content:start}
-  .hero .cta{grid-template-columns:1fr 1fr}
-  .hero .cta a{padding-inline:12px}
+/* Fim do pedido: a pizza se desenha e recebe o check */
+dialog{margin:auto;width:min(400px,calc(100% - 32px));border:0;border-radius:24px;padding:28px 24px;background:var(--text);color:var(--ink);text-align:center}
+dialog::backdrop{background:rgba(20,14,11,.8)}
+dialog[open]{animation:pop .5s var(--spring)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+dialog h2{font-size:24px}
+dialog p{margin-top:8px;color:var(--ink2)}
+dialog .acts{display:grid;gap:4px;margin-top:20px}
+dialog [hidden]{display:none}
+.draw{width:192px;height:192px;margin:0 auto 12px;display:block}
+.draw .l{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:1;animation:line .5s ease-out both}
+.draw .f{animation:fade .5s ease-out 1.75s both}
+.draw .t{transform-box:fill-box;transform-origin:center;animation:spot .45s var(--spring) both}
+.draw .ok{transform-box:fill-box;transform-origin:center;animation:spot .6s var(--spring) 2.35s both}
+.draw .ck{fill:none;stroke:var(--on-live);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:line .4s ease-out 2.7s both}
+@keyframes line{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes spot{from{transform:scale(0)}}
+
+/* celular: o mapa aproxima para os nomes das ruas continuarem legíveis */
+@media (max-width:699px){.map img{width:1200px;max-width:none;height:320px;margin-left:calc(50% - 680px)}}
+/* o fundo mostra só a parte de baixo da foto: a pizza que gira não aparece repetida */
+@media (max-width:599px){.hero{background-size:auto 152%;background-position:30% 100%}}
+@media (max-width:379px){.brand{display:none}.ctl{width:116px}.ctl .step{grid-template-columns:44px 1fr 44px}.card{padding:12px;gap:10px;grid-template-columns:56px minmax(0,1fr)}.card .ph img{width:56px;height:56px}.card .foot{gap:4px}.price{font-size:16px}.sum .tot dd{font-size:26px}}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h4{font-size:18px}}
+@media (min-width:760px){
+  .deals{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}
+  .deal{min-height:240px;padding:28px}
+  .deal .food{width:300px;height:300px;margin-top:-150px;right:-60px}
+  .deal h3{font-size:22px;max-width:180px}
+  .deal .big{font-size:48px}
+  .nav a{font-size:14px;line-height:20px}
 }
 @media (min-width:1000px){
+  h2{font-size:32px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .hero{padding:48px 16px 40px}
   .hero .spin{--d:480px;top:-70px;right:max(-60px,calc(50vw - 660px))}
   .hero .seal{width:320px}
   .hero ul{grid-auto-flow:column;gap:32px}
-  .promo{grid-template-columns:1fr auto;align-items:center;padding:36px 32px}
-  .promo .prices{grid-template-columns:auto auto;gap:48px}
-  .sec h2,.place h2{font-size:32px}
+  .chip:hover:not([aria-pressed="true"]),.card:hover{background:rgba(74,51,39,.8)}
+  .ticket.full{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+  .ticket.full .sum{border-top:0;border-left:2px dashed rgba(56,37,28,.3);padding:28px}
+  .ticket.full .sum::before{left:-11px;top:-10px}
+  .ticket.full .sum::after{right:auto;left:-11px;top:auto;bottom:-10px}
+  .ticket ul{padding:12px 28px}
   .map img{height:520px;object-position:50% 42%}
-  .place-info{position:absolute;left:24px;bottom:24px;width:336px;padding:24px;border-radius:10px}
-  .bag{padding:24px}
+  .place-info{position:absolute;left:24px;bottom:24px;width:336px;padding:24px;border-radius:12px}
+  .wa{right:24px;bottom:24px;width:60px;height:60px}
+  .bar-in{padding-right:108px}
 }
-/* no celular o fundo mostra só a parte de baixo da foto: a pizza que gira não aparece repetida */
-@media (max-width:599px){.hero{background-size:auto 152%;background-position:30% 100%}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* no celular o mapa aproxima, para os nomes das ruas continuarem legíveis */
-@media (max-width:699px){.map img{width:1200px;max-width:none;height:320px;margin-left:calc(50% - 680px)}}

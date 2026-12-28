@@ -5,17 +5,12 @@
   var WA = "https://wa.me/551129114070";
   var KEY = "brothers-a-v1";
 
-  var CATIMG = {
-    pizzas: BASE + "uploads/images/65245/Expresso-Delivery_d48cf0f6065cd1edc8e3c7f321e7eee7.webp",
-    esfihas: BASE + "uploads/images/65245/Expresso-Delivery_1f64e47d4672bfd4501431b565a5d923.webp",
-    bebidas: BASE + "imagens/backgrounds/103706/Expresso-Delivery_723ab18ccf35a50232e7b914b72d6f4d.png",
-    calzones: BASE + "imagens/backgrounds/467652/Expresso-Delivery_403d512abd6c25c00b8470feadcca78f.jpg"
-  };
+  var CATIMG = { pizzas: "assets/cat-pizzas.webp", esfihas: "assets/cat-esfihas.webp", bebidas: "assets/cat-bebidas.webp", calzones: "assets/cat-calzones.webp" };
   var CATS = [
-    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande. Algumas fotos são ilustrativas.", size:"Tamanho: grande"},
-    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço por unidade. De segunda a quarta, R$\u00a014,99. Algumas fotos são ilustrativas.", size:"Unidade"},
-    {id:"bebidas", label:"Bebidas",                note:"", size:""},
-    {id:"calzones",label:"Calzones",               note:"", size:""}
+    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande. Algumas fotos são ilustrativas."},
+    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço por unidade. De segunda a quarta, R$\u00a014,99. Algumas fotos são ilustrativas."},
+    {id:"bebidas", label:"Bebidas",                note:""},
+    {id:"calzones",label:"Calzones",               note:""}
   ];
   var ITEMS = {
     pizzas: [
@@ -41,7 +36,7 @@
   var $ = function(s){ return document.querySelector(s); };
   var fmt = function(v){ return "R$ " + v.toFixed(2).replace(".", ","); };
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
-  var st = { cat:"pizzas", q:"", cart: load() };
+  var st = { cat:"pizzas", cart: load() };
 
   function lookup(id){ var p = id.split(":"); var l = ITEMS[p[0]]; return (l && l[p[1]]) ? {cat:p[0], item:l[p[1]]} : null; }
   function load(){
@@ -59,77 +54,127 @@
 
   function renderCats(){
     $("#cats").innerHTML = CATS.map(function(c){
-      return '<button class="chip" type="button" aria-pressed="' + (c.id === st.cat) + '" data-cat="' + c.id + '"><img src="' + CATIMG[c.id] + '" alt=""><span>' + esc(c.label) + '</span></button>';
+      return '<button class="chip elastic" type="button" aria-pressed="' + (c.id === st.cat) + '" data-cat="' + c.id + '"><img src="' + CATIMG[c.id] + '" width="304" height="190" loading="lazy" alt=""><span>' + esc(c.label) + '</span></button>';
     }).join("");
   }
-  function card(id, it, cat){
-    var m = metaOf(cat), gen = it.img === GEN, qty = st.cart[id] || 0;
-    return '<article class="card' + (gen ? ' gen' : '') + '"><div class="ph"><img src="' + it.img + '" alt="' + esc(it.name) + '" loading="lazy">' +
-      '</div>' +
-      '<div class="body"><h3>' + esc(it.name) + '</h3><p class="desc">' + esc(it.desc) + '</p>' +
-      (st.q.trim() ? '<p class="size">' + esc(m.label) + '</p>' : '') +
-      '<div class="foot"><span class="price num"><small>A partir de</small>' + fmt(it.price) + '</span>' +
-      '<button class="add' + (qty ? ' on' : '') + '" type="button" data-add="' + id + '" aria-label="Adicionar ' + esc(it.name) + ' à sacola">Adicionar' + (qty ? ' (' + qty + ')' : '') + '</button></div></div></article>';
+  function stepper(id, name, n){
+    return '<div class="step" role="group" aria-label="Quantidade de ' + name + '"><button type="button" data-dec="' + id + '" aria-label="Tirar um ' + name + '">−</button><output class="num">' + n + '</output><button type="button" data-add="' + id + '" aria-label="Mais um ' + name + '">+</button></div>';
+  }
+  function card(id, it){
+    var gen = it.img === GEN, nm = esc(it.name);
+    return '<article class="card' + (gen ? ' gen' : '') + '" data-id="' + id + '"><div class="ph"><img src="' + it.img + '" width="88" height="88" alt="" loading="lazy" decoding="async"></div>' +
+      '<div class="body"><h4>' + nm + '</h4><p class="desc">' + esc(it.desc) + '</p><div class="foot">' +
+      '<div class="ctl"><button class="add" type="button" data-add="' + id + '" aria-label="Adicionar ' + nm + ' ao carrinho">Adicionar</button>' + stepper(id, nm, 1) + '</div>' +
+      '<span class="price num"><small></small><b></b></span></div></div></article>';
+  }
+  // Atualiza só o cartão tocado, sem redesenhar a lista
+  function syncCard(el){
+    var id = el.getAttribute("data-id"), n = st.cart[id] || 0, p = lookup(id).item.price;
+    el.querySelector(".ctl").classList.toggle("on", n > 0);
+    if (n) el.querySelector("output").textContent = n;
+    el.querySelector(".price small").textContent = n ? n + " no carrinho" : "A partir de";
+    el.querySelector(".price b").textContent = fmt(p * (n || 1));
   }
   function renderList(){
-    var list = $("#list"), q = st.q.trim().toLowerCase();
-    if (q) {
-      var hits = [];
-      Object.keys(ITEMS).forEach(function(c){ ITEMS[c].forEach(function(it, i){
-        if ((it.name + " " + it.desc).toLowerCase().indexOf(q) !== -1) hits.push(card(c + ":" + i, it, c));
-      }); });
-      $("#secT").textContent = "Resultado da busca";
-      $("#secN").textContent = hits.length + (hits.length === 1 ? " item encontrado" : " itens encontrados");
-      list.innerHTML = hits.length ? hits.join("") : '<p class="empty">Nenhum item para "' + esc(st.q) + '"</p>';
-      return;
-    }
-    var m = metaOf(st.cat), items = ITEMS[st.cat];
+    var m = metaOf(st.cat), items = ITEMS[st.cat], list = $("#list");
     $("#secT").textContent = m.label;
     $("#secN").textContent = m.note;
-    list.innerHTML = items.length ? items.map(function(it, i){ return card(st.cat + ":" + i, it, st.cat); }).join("")
+    list.innerHTML = items.length ? items.map(function(it, i){ return card(st.cat + ":" + i, it); }).join("")
       : '<p class="empty"><a href="' + WA + '" target="_blank" rel="noopener">Consulte as opções pelo WhatsApp</a></p>';
+    list.querySelectorAll(".card").forEach(syncCard);
   }
-  function renderBar(){
-    var t = totals(), label = t.qty + (t.qty === 1 ? " item na sacola" : " itens na sacola");
-    $("#cartCount").textContent = t.qty;
-    $("#cartLink").setAttribute("aria-label", "Ver sacola, " + label);
-    $("#bbQty").textContent = label;
-    $("#bbTotal").textContent = fmt(t.sum);
-    document.querySelector(".bar").hidden = t.qty === 0;
-    $("#bagNone").hidden = t.qty > 0;
-    $("#bagList").innerHTML = t.lines.map(function(l){
-      var nm = esc(l.f.item.name);
-      return '<li><span>' + nm + '</span><b class="num">' + fmt(l.f.item.price * l.n) + '</b><div class="q"><button type="button" data-dec="' + l.id + '" aria-label="Diminuir ' + nm + '">−</button><span>' + l.n + '</span><button type="button" data-add="' + l.id + '" aria-label="Aumentar ' + nm + '">+</button></div></li>';
-    }).join("");
+  var shown = "", bagSeen = false;
+  function renderBag(){
+    var t = totals(), qty = t.qty + (t.qty === 1 ? " item" : " itens"), keys = t.lines.map(function(l){ return l.id; }).join();
+    $("#navCount").textContent = t.qty; $("#navCount").hidden = !t.qty;
+    $("#bbQty").textContent = qty; $("#sumQty").textContent = t.qty;
+    $("#bbTotal").textContent = $("#sumTotal").textContent = fmt(t.sum);
+    $("#bagSum").hidden = $("#bagList").hidden = !t.qty; $("#bagNone").hidden = t.qty > 0;
+    $("#ticket").classList.toggle("full", t.qty > 0);
+    $("#bar").classList.toggle("away", !t.qty || bagSeen);
+    if (keys !== shown) {
+      shown = keys;
+      $("#bagList").innerHTML = t.lines.map(function(l){
+        var nm = esc(l.f.item.name);
+        return '<li data-id="' + l.id + '"><img src="' + l.f.item.img + '" width="56" height="56" alt=""><p>' + nm + '<small>' + esc(metaOf(l.f.cat).label) + '</small></p><b class="num"></b>' + stepper(l.id, nm, l.n) + '</li>';
+      }).join("");
+    }
+    t.lines.forEach(function(l){
+      var li = $('#bagList [data-id="' + l.id + '"]');
+      li.querySelector("b").textContent = fmt(l.f.item.price * l.n); li.querySelector("output").textContent = l.n;
+    });
   }
-  function renderAll(){ renderCats(); renderList(); renderBar(); }
 
-  function change(id, d){
-    var n = (st.cart[id] || 0) + d;
+  var calmQ = matchMedia("(prefers-reduced-motion: reduce)");
+  function bump(el){ if (el && el.animate && !calmQ.matches) el.animate([{transform:"scale(1.45)"}, {transform:"none"}], {duration:260, easing:"cubic-bezier(.22,1,.36,1)"}); }
+  function change(id, d, from){
+    var was = st.cart[id] || 0, n = was + d, el = $('#list [data-id="' + id + '"]');
     if (n <= 0) delete st.cart[id]; else st.cart[id] = n;
-    save(); renderList(); renderBar();
+    save(); renderBag();
+    if (el) syncCard(el);
+    if (from === "list" && el) {
+      // o foco acompanha a troca entre "Adicionar" e o contador
+      if (!was) el.querySelector(".step [data-add]").focus({preventScroll:true});
+      else if (n <= 0) el.querySelector(".add").focus({preventScroll:true});
+      bump(el.querySelector("output"));
+    } else if (from === "bag") {
+      if (n <= 0) $("#bagT").focus({preventScroll:true}); else bump($('#bagList [data-id="' + id + '"] output'));
+    }
+    bump($("#navCount"));
+  }
+  function onStep(from){ return function(e){
+    var p = e.target.closest("[data-add]"), m = e.target.closest("[data-dec]");
+    if (p) change(p.getAttribute("data-add"), 1, from); else if (m) change(m.getAttribute("data-dec"), -1, from);
+  }; }
+  $("#list").addEventListener("click", onStep("list"));
+  $("#bagList").addEventListener("click", onStep("bag"));
+
+  function pick(cat){
+    st.cat = cat;
+    document.querySelectorAll("#cats .chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-cat") === cat); });
+    renderList();
+  }
+  $("#cats").addEventListener("click", function(e){ var b = e.target.closest("[data-cat]"); if (b) pick(b.getAttribute("data-cat")); });
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ pick(b.getAttribute("data-go")); $("#cardapio").scrollIntoView(); }); });
+
+  // Setores: o navegador avisa qual seção está no meio da tela, sem cálculo a cada rolagem
+  var links = [].slice.call(document.querySelectorAll("#nav a"));
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      links.forEach(function(a, i){
+        if (a.getAttribute("href") === "#" + e.target.id) { a.setAttribute("aria-current", "true"); $("#nav").style.setProperty("--i", i); } else a.removeAttribute("aria-current");
+      });
+    }); }, {rootMargin:"-40% 0px -59% 0px"});
+    links.forEach(function(a){ spy.observe($(a.getAttribute("href"))); });
+    new IntersectionObserver(function(es){ bagSeen = es[es.length - 1].isIntersecting; $("#bar").classList.toggle("away", bagSeen || !totals().qty); }, {rootMargin:"0px 0px -30% 0px"}).observe($("#ticket"));
   }
 
-  $("#cats").addEventListener("click", function(e){
-    var b = e.target.closest("[data-cat]"); if (!b) return;
-    st.cat = b.getAttribute("data-cat"); st.q = ""; $("#q").value = "";
-    renderCats(); renderList();
-  });
-  $("#list").addEventListener("click", function(e){
-    var b = e.target.closest("[data-add]"); if (b) change(b.getAttribute("data-add"), 1);
-  });
-  $("#bagList").addEventListener("click", function(e){
-    var p = e.target.closest("[data-add]"), m = e.target.closest("[data-dec]");
-    if (p) change(p.getAttribute("data-add"), 1); else if (m) change(m.getAttribute("data-dec"), -1);
-  });
-  $("#q").addEventListener("input", function(e){ st.q = e.target.value; renderList(); });
-  var orderBtns = document.querySelectorAll("[data-order]");
-  for (var i = 0; i < orderBtns.length; i++) orderBtns[i].addEventListener("click", function(){
-    var t = totals(); if (!t.qty) { document.querySelector("#cardapio").scrollIntoView(); return; }
-    var body = t.lines.map(function(l){ return l.n + "x " + l.f.item.name + " (" + (metaOf(l.f.cat).size || metaOf(l.f.cat).label) + ") - " + fmt(l.f.item.price * l.n); }).join("\n");
-    // Abre o WhatsApp com o resumo; quem envia é o cliente. [fluxo a confirmar com o dono]
-    window.open(WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\nEndereço de entrega: "), "_blank", "noopener");
-  });
+  // Pedido: abre o WhatsApp com o resumo; quem envia é o cliente
+  var fim = $("#fim"), url = "";
+  function openWa(){ window.open(url, "_blank", "noopener"); }
+  function finish(title, text){
+    $("#ask").hidden = true; $("#done").hidden = false;
+    $("#doneT").textContent = title; $("#doneP").textContent = text;
+    fim.setAttribute("aria-labelledby", "doneT");
+    $("#drawBox").replaceChildren($("#drawT").content.cloneNode(true)); // recomeça o desenho
+    if (!fim.open) fim.showModal();
+    $("#doneT").focus();
+    st.cart = {}; save(); renderBag(); document.querySelectorAll("#list .card").forEach(syncCard);
+  }
+  document.querySelectorAll("[data-order]").forEach(function(b){ b.addEventListener("click", function(){
+    var t = totals(); if (!t.qty) return;
+    var body = t.lines.map(function(l){ return l.n + "x " + l.f.item.name + " (" + metaOf(l.f.cat).label + ") - " + fmt(l.f.item.price * l.n); }).join("\n");
+    url = WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\nEndereço de entrega: ");
+    openWa();
+    $("#ask").hidden = false; $("#done").hidden = true; fim.setAttribute("aria-labelledby", "askT");
+    fim.showModal();
+  }); });
+  $("#again").addEventListener("click", openWa);
+  $("#sent").addEventListener("click", function(){ finish("Pedido enviado", "A Brothers confirma o valor, a entrega e o pagamento pelo WhatsApp."); });
+  fim.addEventListener("click", function(e){ if (e.target.closest("[data-close]")) fim.close(); });
+  // Quando houver pagamento online, basta disparar: document.dispatchEvent(new Event("brothers:pago"))
+  document.addEventListener("brothers:pago", function(){ finish("Pedido pago", "Recebemos seu pagamento. Seu pedido já vai para o forno."); });
 
   var ck = $("#cookies");
   try { if (localStorage.getItem("brothers-cookies-v1")) ck.hidden = true; } catch(e){}
@@ -158,5 +203,5 @@
     if (!calm.matches) push(3); // um giro curto na entrada mostra que ela se mexe
   })();
 
-  renderAll();
+  renderCats(); renderList(); renderBag();
 })();
