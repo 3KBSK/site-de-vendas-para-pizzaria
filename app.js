@@ -1,14 +1,14 @@
 (function(){
   "use strict";
-  var BASE = "https://static.expressodelivery.com.br/";
-  var GEN = BASE + "imagens/produtos/361204/180/Expresso-Delivery_60bf7290d536e6c4fda6562d73d16b01.png";
+  var GEN = "assets/item-ilustracao.webp";
   var WA = "https://wa.me/551129114070";
   var KEY = "brothers-a-v1";
+  var MAX = 20; // por item; acima disso é encomenda, melhor falar com a loja
 
   var CATIMG = { pizzas: "assets/cat-pizzas.webp", esfihas: "assets/cat-esfihas.webp", bebidas: "assets/cat-bebidas.webp", calzones: "assets/cat-calzones.webp" };
   var CATS = [
-    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande. Algumas fotos são ilustrativas."},
-    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço por unidade. De segunda a quarta, R$\u00a014,99. Algumas fotos são ilustrativas."},
+    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande, preços normais. A promoção é confirmada no WhatsApp. Algumas fotos são ilustrativas."},
+    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço normal por unidade. A promoção é confirmada no WhatsApp. Algumas fotos são ilustrativas."},
     {id:"bebidas", label:"Bebidas",                note:""},
     {id:"calzones",label:"Calzones",               note:""}
   ];
@@ -17,18 +17,18 @@
       {name:"Alho e Óleo", desc:"Mussarela, alhos dourados em azeite.", price:68, img:GEN},
       {name:"Aliche I", desc:"Filé de aliche, molho de tomate.", price:65, img:GEN},
       {name:"Aliche II", desc:"Filé de aliche, mussarela, parmesão.", price:72, img:GEN},
-      {name:"Atum I", desc:"Cebola, atum sólido.", price:72, img:BASE+"imagens/produtos/590038/180/Expresso-Delivery_6ee2ed766ee768d3e04a6e1d980cb17a.webp"},
+      {name:"Atum I", desc:"Cebola, atum sólido.", price:72, img:"assets/item-atum.webp"},
       {name:"Atum II com mussarela", desc:"Atum sólido, cebola, mussarela.", price:80, img:GEN},
       {name:"Bacalhau com mussarela", desc:"Bacalhau temperado, cebola, mussarela.", price:90, img:GEN},
       {name:"Bacon com mussarela", desc:"Bacon, mussarela.", price:70, img:GEN}
     ],
     esfihas: [
-      {name:"Alho e Óleo", desc:"Alho frito, mussarela.", price:19, img:BASE+"imagens/produtos/560882/180/Expresso-Delivery_d38cc0113315f7a601ed2e2a93af976b.png"},
-      {name:"Aliche com mussarela", desc:"Mussarela, aliche.", price:19, img:BASE+"imagens/produtos/470074/180/Expresso-Delivery_377649fd844cf807d283e215191212af.png"},
+      {name:"Alho e Óleo", desc:"Alho frito, mussarela.", price:19, img:"assets/item-alho.webp"},
+      {name:"Aliche com mussarela", desc:"Mussarela, aliche.", price:19, img:"assets/item-aliche.webp"},
       {name:"Aliche com catupiry", desc:"Catupiry, aliche.", price:19, img:GEN},
       {name:"Atum sólido", desc:"Atum sólido, tomate picado, cebola.", price:21, img:GEN},
-      {name:"Atum sólido II com mussarela", desc:"Atum sólido, tomate picado, cebola, mussarela.", price:22, img:BASE+"uploads/images/65245/Expresso-Delivery_893b6c21a70e61d8201b1e842df2800e.webp"},
-      {name:"Atum sólido II com catupiry", desc:"Atum sólido, tomate picado, cebola, catupiry.", price:22, img:BASE+"imagens/produtos/560883/180/Expresso-Delivery_319c612b9f33f82d54497c0bc0be3881.png"}
+      {name:"Atum sólido II com mussarela", desc:"Atum sólido, tomate picado, cebola, mussarela.", price:22, img:"assets/esfiha.webp"},
+      {name:"Atum sólido II com catupiry", desc:"Atum sólido, tomate picado, cebola, catupiry.", price:22, img:"assets/item-atum-catupiry.webp"}
     ],
     bebidas: [], calzones: []
   };
@@ -38,10 +38,11 @@
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   var st = { cat:"pizzas", cart: load() };
 
-  function lookup(id){ var p = id.split(":"); var l = ITEMS[p[0]]; return (l && l[p[1]]) ? {cat:p[0], item:l[p[1]]} : null; }
+  function lookup(id){ var p = /^([a-z]+):(\d+)$/.exec(id), l = p && ITEMS[p[1]]; return (Array.isArray(l) && l[p[2]]) ? {cat:p[1], item:l[p[2]]} : null; }
+  // Só aceita do navegador item que existe e quantidade inteira de 1 a MAX
   function load(){
     try { var raw = JSON.parse(localStorage.getItem(KEY) || "{}"), c = {};
-      Object.keys(raw).forEach(function(k){ if (lookup(k) && raw[k] > 0) c[k] = raw[k]; }); return c;
+      Object.keys(raw).forEach(function(k){ var n = Math.min(MAX, Math.floor(Number(raw[k]))); if (lookup(k) && n > 0) c[k] = n; }); return c;
     } catch(e){ return {}; }
   }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(st.cart)); } catch(e){} }
@@ -72,6 +73,7 @@
     var id = el.getAttribute("data-id"), n = st.cart[id] || 0, p = lookup(id).item.price;
     el.querySelector(".ctl").classList.toggle("on", n > 0);
     if (n) el.querySelector("output").textContent = n;
+    el.querySelector(".step [data-add]").disabled = n >= MAX;
     el.querySelector(".price small").textContent = n ? n + " no carrinho" : "A partir de";
     el.querySelector(".price b").textContent = fmt(p * (n || 1));
   }
@@ -80,7 +82,7 @@
     $("#secT").textContent = m.label;
     $("#secN").textContent = m.note;
     list.innerHTML = items.length ? items.map(function(it, i){ return card(st.cat + ":" + i, it); }).join("")
-      : '<p class="empty"><a href="' + WA + '" target="_blank" rel="noopener">Consulte as opções pelo WhatsApp</a></p>';
+      : '<div class="empty glass"><p>Ainda não colocamos ' + esc(m.label.toLowerCase()) + ' aqui no site. Pergunte as opções e os preços para a gente.</p><a class="btn-cream elastic" href="' + WA + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a><a class="btn-cream elastic" href="tel:+551129114070">Ligar (11) 2911-4070</a></div>';
     list.querySelectorAll(".card").forEach(syncCard);
   }
   var shown = "", bagSeen = false;
@@ -89,7 +91,7 @@
     $("#navCount").textContent = t.qty; $("#navCount").hidden = !t.qty;
     $("#bbQty").textContent = qty; $("#sumQty").textContent = t.qty;
     $("#bbTotal").textContent = $("#sumTotal").textContent = fmt(t.sum);
-    $("#bagSum").hidden = $("#bagList").hidden = !t.qty; $("#bagNone").hidden = t.qty > 0;
+    $("#bagForm").hidden = $("#bagList").hidden = !t.qty; $("#bagNone").hidden = t.qty > 0;
     $("#ticket").classList.toggle("full", t.qty > 0);
     $("#bar").classList.toggle("away", !t.qty || bagSeen);
     if (keys !== shown) {
@@ -101,14 +103,14 @@
     }
     t.lines.forEach(function(l){
       var li = $('#bagList [data-id="' + l.id + '"]');
-      li.querySelector("b").textContent = fmt(l.f.item.price * l.n); li.querySelector("output").textContent = l.n;
+      li.querySelector("b").textContent = fmt(l.f.item.price * l.n); li.querySelector("output").textContent = l.n; li.querySelector("[data-add]").disabled = l.n >= MAX;
     });
   }
 
   var calmQ = matchMedia("(prefers-reduced-motion: reduce)");
   function bump(el){ if (el && el.animate && !calmQ.matches) el.animate([{transform:"scale(1.45)"}, {transform:"none"}], {duration:260, easing:"cubic-bezier(.22,1,.36,1)"}); }
   function change(id, d, from){
-    var was = st.cart[id] || 0, n = was + d, el = $('#list [data-id="' + id + '"]');
+    var was = st.cart[id] || 0, n = Math.min(MAX, was + d), el = $('#list [data-id="' + id + '"]');
     if (n <= 0) delete st.cart[id]; else st.cart[id] = n;
     save(); renderBag();
     if (el) syncCard(el);
@@ -121,7 +123,21 @@
       if (n <= 0) $("#bagT").focus({preventScroll:true}); else bump($('#bagList [data-id="' + id + '"] output'));
     }
     bump($("#navCount"));
+    if (n <= 0) toast(lookup(id).item.name + " saiu do carrinho", function(){ st.cart[id] = was; save(); renderBag(); syncAll(); });
+    else if (n === MAX) toast("Máximo de " + MAX + " por item. Para mais, fale com a gente.");
   }
+  function syncAll(){ document.querySelectorAll("#list .card").forEach(syncCard); }
+  // Aviso rápido, com chance de desfazer
+  var toastT = 0, undo = null;
+  function toast(text, onUndo){
+    clearTimeout(toastT); undo = onUndo || null;
+    $("#toastText").textContent = text; $("#undo").hidden = !undo; $("#toast").classList.add("show");
+    toastT = setTimeout(hideToast, 7000);
+  }
+  function hideToast(){ $("#toast").classList.remove("show"); undo = null; }
+  $("#undo").addEventListener("click", function(){ if (undo) undo(); hideToast(); });
+  // Outra aba mexeu no carrinho: acompanha
+  addEventListener("storage", function(e){ if (e.key === KEY || e.key === null) { st.cart = load(); renderBag(); syncAll(); } });
   function onStep(from){ return function(e){
     var p = e.target.closest("[data-add]"), m = e.target.closest("[data-dec]");
     if (p) change(p.getAttribute("data-add"), 1, from); else if (m) change(m.getAttribute("data-dec"), -1, from);
@@ -152,24 +168,42 @@
 
   // Pedido: abre o WhatsApp com o resumo; quem envia é o cliente
   var fim = $("#fim"), url = "";
+  // O botão voltar do celular fecha a janela, sem sair do site
+  var lastTap = 0;
+  function openFim(){ if (fim.open) return; lastTap = Date.now(); fim.showModal(); history.pushState({fim:1}, ""); }
+  addEventListener("popstate", function(){ if (fim.open) fim.close(); });
+  fim.addEventListener("close", function(){ if (history.state && history.state.fim) history.back(); if (!totals().qty) $("#carrinho").scrollIntoView(); });
   function openWa(){ window.open(url, "_blank", "noopener"); }
   function finish(title, text){
     $("#ask").hidden = true; $("#done").hidden = false;
     $("#doneT").textContent = title; $("#doneP").textContent = text;
     fim.setAttribute("aria-labelledby", "doneT");
     $("#drawBox").replaceChildren($("#drawT").content.cloneNode(true)); // recomeça o desenho
-    if (!fim.open) fim.showModal();
+    openFim();
     $("#doneT").focus();
-    st.cart = {}; save(); renderBag(); document.querySelectorAll("#list .card").forEach(syncCard);
+    st.cart = {}; save(); renderBag(); syncAll(); hideToast();
   }
-  document.querySelectorAll("[data-order]").forEach(function(b){ b.addEventListener("click", function(){
-    var t = totals(); if (!t.qty) return;
+  function check(input){
+    var ok = input.value.trim().length >= (input.id === "addr" ? 6 : 2);
+    input.setAttribute("aria-invalid", !ok); $("#" + input.id + "Err").hidden = ok; return ok;
+  }
+  ["name", "addr"].forEach(function(id){ $("#" + id).addEventListener("input", function(){ if (this.getAttribute("aria-invalid") === "true") check(this); }); });
+  $("#bagForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = totals(); if (!t.qty || fim.open) return;
+    var okN = check($("#name")), okA = check($("#addr"));
+    if (!okN || !okA) { $(okN ? "#addr" : "#name").focus(); return; }
     var body = t.lines.map(function(l){ return l.n + "x " + l.f.item.name + " (" + metaOf(l.f.cat).label + ") - " + fmt(l.f.item.price * l.n); }).join("\n");
-    url = WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\nEndereço de entrega: ");
+    url = WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\n\nNome: " + $("#name").value.trim() + "\nEndereço de entrega: " + $("#addr").value.trim());
     openWa();
     $("#ask").hidden = false; $("#done").hidden = true; fim.setAttribute("aria-labelledby", "askT");
-    fim.showModal();
-  }); });
+    openFim();
+  });
+  // Quem toca várias vezes seguidas não confirma sem querer: a janela só aceita toque após 0,7 s de pausa
+  $("#ask").addEventListener("click", function(e){
+    var now = Date.now(), fast = now - lastTap < 700; lastTap = now;
+    if (fast) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
   $("#again").addEventListener("click", openWa);
   $("#sent").addEventListener("click", function(){ finish("Pedido enviado", "A Brothers confirma o valor, a entrega e o pagamento pelo WhatsApp."); });
   fim.addEventListener("click", function(e){ if (e.target.closest("[data-close]")) fim.close(); });

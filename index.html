@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizzaria Brothers | Pizzas e esfihas na Vila Ema</title>
 <meta name="description" content="Pizzaria Brothers, Vila Ema, São Paulo. Pedido pelo WhatsApp (11) 2911-4070. Entrega em 60 minutos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pizzaria Brothers | Pizzas e esfihas na Vila Ema">
+<meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp. Entrega em cerca de 60 minutos.">
+<meta property="og:url" content="https://3kbsk.github.io/site-de-vendas-para-pizzaria/">
+<meta property="og:image" content="https://3kbsk.github.io/site-de-vendas-para-pizzaria/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#1C382C">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,15 +83,27 @@
     <h2 id="bagT" tabindex="-1">Meu carrinho</h2>
     <div class="ticket" id="ticket">
       <ul id="bagList"></ul>
-      <div class="sum" id="bagSum">
+      <form class="sum" id="bagForm" novalidate>
         <dl>
           <div><dt>Itens</dt><dd class="num" id="sumQty"></dd></div>
           <div><dt>Entrega</dt><dd>combinada no WhatsApp</dd></div>
           <div class="tot"><dt>Total</dt><dd class="num" id="sumTotal"></dd></div>
         </dl>
-        <button class="btn-red elastic" type="button" data-order>Fazer pedido</button>
-        <p>O valor final é confirmado no WhatsApp. Embalagens individuais são cobradas à parte.</p>
-      </div>
+        <div class="field">
+          <label for="name">Seu nome</label>
+          <input id="name" type="text" autocomplete="name" aria-describedby="nameErr" maxlength="60">
+          <span class="err" id="nameErr" hidden>Escreva seu nome</span>
+        </div>
+        <div class="field">
+          <label for="addr">Endereço para entrega</label>
+          <textarea id="addr" rows="2" autocomplete="street-address" aria-describedby="addrHint addrErr" maxlength="200"></textarea>
+          <span class="hint" id="addrHint">Rua, número, bairro e complemento</span>
+          <span class="err" id="addrErr" hidden>Escreva a rua e o número</span>
+        </div>
+        <button class="btn-red elastic" type="submit">Enviar pelo WhatsApp</button>
+        <p>O valor final e a promoção são confirmados no WhatsApp. Embalagens individuais são cobradas à parte.</p>
+        <p class="call">Prefere falar com alguém? <a href="tel:+551129114070">Ligue (11) 2911-4070</a></p>
+      </form>
       <div class="none" id="bagNone">
         <svg viewBox="0 0 112 112" aria-hidden="true"><path d="M14 46h84v48a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/><path d="M14 46l10-30a4 4 0 0 1 4-3h56a4 4 0 0 1 4 3l10 30"/><path d="M44 46v10h24V46"/><circle cx="56" cy="76" r="11" stroke-dasharray="3 5"/></svg>
         <p>Sua caixa ainda está vazia</p>
@@ -96,7 +115,7 @@
   <section class="place" id="mapa" aria-labelledby="mapT">
     <h2 id="mapT">Onde estamos</h2>
     <div class="map">
-      <img src="assets/mapa-vila-ema.svg" width="1600" height="962" loading="lazy" alt="Mapa da região da Vila Ema, com a Avenida Vila Ema em destaque e as estações Oratório, São Lucas, Camilo Haddad e Vila Tolstói">
+      <img src="assets/mapa-vila-ema.svg" width="1600" height="962" loading="lazy" decoding="async" alt="Mapa da região da Vila Ema, com a Avenida Vila Ema em destaque e as estações Oratório, São Lucas, Camilo Haddad e Vila Tolstói">
       <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
       <div class="place-info">
         <h3>Do forno para a Vila Ema</h3>
@@ -128,7 +147,7 @@
 <div class="bar away" id="bar" role="region" aria-label="Resumo do pedido">
   <div class="bar-in">
     <a class="info-t" href="#carrinho"><span class="num" id="bbQty">0 itens</span><b class="num" id="bbTotal">R$ 0,00</b></a>
-    <button class="btn-red elastic" type="button" data-order>Fazer pedido</button>
+    <a class="btn-red elastic" href="#carrinho">Fazer pedido</a>
   </div>
 </div>
 
@@ -136,10 +155,12 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413z"/></svg>
 </a>
 
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" id="undo" hidden>Desfazer</button></div>
+
 <dialog id="fim" aria-labelledby="askT">
   <div id="ask">
     <h2 id="askT">Já enviou o pedido?</h2>
-    <p>O WhatsApp abriu com seu pedido escrito. Toque em enviar por lá e volte aqui.</p>
+    <ol><li>No WhatsApp, toque no botão de enviar</li><li>Volte aqui e toque em “Já enviei”</li></ol>
     <div class="acts">
       <button class="btn-red elastic" type="button" id="sent">Já enviei</button>
       <button class="btn-text" type="button" id="again">Abrir o WhatsApp de novo</button>

@@ -12,12 +12,12 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font:400 16px/1.5 Roboto,system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.5 Roboto,system-ui,sans-serif}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 h2,h3{font-weight:500;text-wrap:balance}
-h2{font-size:28px;line-height:1.2}
+h2{font-size:1.75rem;line-height:1.2}
 h2:focus{outline:0}
 :focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:var(--r-ctl)}
 .num{font-variant-numeric:tabular-nums}
@@ -32,10 +32,10 @@ h2:focus{outline:0}
 /* Botão elástico: amassa no toque e volta como mola. Só transform, que não pesa */
 .elastic{transition:transform .7s var(--spring),background-color .15s var(--ease)}
 .elastic:active{transform:scale(1.05,.9);transition-duration:.08s}
-.btn-red,.btn-cream{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:var(--r-ctl);font-size:18px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn-red,.btn-cream{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:var(--r-ctl);font-size:1.125rem;font-weight:500;text-decoration:none;white-space:nowrap}
 .btn-red{background:var(--red);color:var(--text)}
 .btn-red:hover{background:var(--red-h)}
-.btn-cream{min-height:44px;padding:8px 16px;font-size:16px;background:var(--text);color:var(--ink)}
+.btn-cream{min-height:44px;padding:8px 16px;font-size:1rem;background:var(--text);color:var(--ink)}
 .btn-cream:hover{background:var(--cream)}
 .btn-text{min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px}
 .boing{animation:boing .9s var(--spring) .25s backwards}
@@ -77,8 +77,8 @@ h2:focus{outline:0}
 .deal .food{position:absolute;right:-72px;top:50%;width:212px;height:212px;margin-top:-106px;border-radius:50%;overflow:hidden}
 .deal .food img{width:100%;height:100%;object-fit:cover}
 .deal .food .zoom{transform:scale(1.14)}
-.deal h3{position:relative;font-size:18px;line-height:1.3;max-width:132px}
-.deal .big{position:relative;font-size:36px;line-height:1.1;font-weight:500;letter-spacing:-.01em;margin:8px 0 16px;white-space:nowrap}
+.deal h3{position:relative;font-size:1.125rem;line-height:1.3;max-width:132px}
+.deal .big{position:relative;font-size:2.25rem;line-height:1.1;font-weight:500;letter-spacing:-.01em;margin:8px 0 16px;white-space:nowrap}
 .deal .btn-cream{position:relative;margin-top:auto}
 
 /* Cardápio: vidro fosco. O desfoque já vem pronto numa imagem de 1 KB,
@@ -88,28 +88,29 @@ h2:focus{outline:0}
 .glass,.chip,.card{background:rgba(56,37,28,.72);border:1px solid rgba(244,241,235,.13);box-shadow:inset 0 1px 0 rgba(244,241,235,.1)}
 .cats{display:flex;gap:12px;overflow-x:auto;margin:20px -16px 0;padding:4px 16px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.chip{flex:none;width:136px;display:flex;flex-direction:column;border-radius:var(--r-card);padding:6px;text-align:left;font-size:14px;font-weight:500;line-height:1.25}
+.chip{flex:none;width:136px;display:flex;flex-direction:column;border-radius:var(--r-card);padding:6px;text-align:left;font-size:0.875rem;font-weight:500;line-height:1.25}
 .chip img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
 .chip span{padding:8px 6px 4px}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
 .sec{margin-top:32px}
-.sec h3{font-size:22px;line-height:1.25}
+.sec h3{font-size:1.375rem;line-height:1.25}
 .grid{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
 .card{border-radius:var(--r-card);padding:16px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}
 .card .ph img{width:88px;height:88px;object-fit:cover;border-radius:50%}
 .card.gen .ph img{object-fit:contain}
 .card .body{display:flex;flex-direction:column;gap:4px}
-.card h4{font-size:18px;line-height:1.3;font-weight:500}
+.card h4{font-size:1.125rem;line-height:1.3;font-weight:500}
 .card .desc{color:var(--text2)}
 /* botão à esquerda e preço à direita: o ícone do WhatsApp nunca cobre um botão */
-.card .foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.price{font-size:18px;line-height:1.2;font-weight:500;white-space:nowrap;text-align:right}
+.card .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:1.125rem;line-height:1.2;font-weight:500;white-space:nowrap;text-align:right}
 .price b{font-weight:inherit}
-.price small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--text2)}
-.empty a{text-underline-offset:4px}
+.price small{display:block;font-size:.8125rem;line-height:1.125rem;font-weight:400;color:var(--text2)}
+.empty{grid-column:1/-1;border-radius:var(--r-card);padding:20px;display:flex;flex-wrap:wrap;gap:12px}
+.empty p{flex:1 0 100%}
 
 /* Adicionar vira contador no mesmo lugar */
-.ctl{position:relative;width:136px;height:44px;flex:none}
+.ctl{position:relative;width:max(128px,7.5rem);height:max(44px,2.75rem);flex:none}
 .ctl .add,.ctl .step{position:absolute;inset:0;border-radius:var(--r-ctl)}
 .ctl .add{background:var(--text);color:var(--ink);font-weight:500;transition:transform .5s var(--spring),opacity .15s,visibility 0s}
 .ctl .add:active{transform:scale(1.06,.86);transition-duration:.08s}
@@ -117,19 +118,20 @@ h2:focus{outline:0}
 .step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--live);color:var(--on-live);font-weight:500}
 .ctl .step{opacity:0;visibility:hidden;transform:scale(.5,.8);transition:transform .2s var(--ease),opacity .15s,visibility 0s .2s}
 .ctl.on .step{opacity:1;visibility:visible;transform:none;transition:transform .6s var(--spring),opacity .12s,visibility 0s}
-.step button{height:44px;font-size:22px;line-height:1;border-radius:var(--r-ctl);transition:transform .5s var(--spring)}
+.step button{height:100%;min-height:44px;font-size:1.375rem;line-height:1;border-radius:var(--r-ctl);transition:transform .5s var(--spring)}
 .step button:active{transform:scale(.75);transition-duration:.08s}
-.step output{text-align:center;font-size:18px}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{text-align:center;font-size:1.125rem}
 
 /* Meu carrinho: a comanda da mesa */
 .bag{padding-top:40px}
 .ticket{margin-top:20px;border-radius:var(--r-card);background:var(--text);color:var(--ink);overflow:hidden}
 .ticket ul{list-style:none;padding:4px 20px}
-.ticket li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(56,37,28,.14)}
+.ticket li{display:grid;overflow-wrap:anywhere;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(56,37,28,.14)}
 .ticket li:last-child{border-bottom:0}
 .ticket li img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .ticket li p{font-weight:500;line-height:1.3}
-.ticket li small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}
+.ticket li small{display:block;font-size:0.875rem;font-weight:400;color:var(--ink2)}
 .ticket li>b{font-weight:500;white-space:nowrap}
 .ticket li .step{grid-column:2/-1;width:136px;border-radius:var(--r-ctl);background:var(--green);color:var(--text)}
 .sum{position:relative;padding:20px;border-top:2px dashed rgba(56,37,28,.3);background:var(--cream)}
@@ -141,12 +143,21 @@ h2:focus{outline:0}
 .sum dd{text-align:right}
 .sum .tot{align-items:baseline;padding-top:12px}
 .sum .tot dt{color:var(--ink);font-weight:500}
-.sum .tot dd{white-space:nowrap;font-size:32px;line-height:1.1;font-weight:500}
-.sum p{font-size:14px;color:var(--ink2);margin-top:12px}
+.sum .tot dd{white-space:nowrap;font-size:2rem;line-height:1.1;font-weight:500}
+.sum p{font-size:0.875rem;color:var(--ink2);margin-top:12px}
 .sum .btn-red{width:100%;margin-top:16px}
+.field{display:block!important;margin-top:16px;padding:0!important}
+.field label{display:block;font-weight:500}
+.field input,.field textarea{display:block;width:100%;margin-top:4px;padding:12px;min-height:48px;border:1px solid #8A7566;border-radius:var(--r-ctl);background:#FFFDF9;color:var(--ink);font:inherit;resize:vertical}
+.field :focus-visible{outline-color:var(--green);outline-offset:1px}
+.field [aria-invalid="true"]{border:2px solid var(--red)}
+.hint,.err{display:block;margin-top:4px;font-size:.875rem;color:var(--ink2)}
+.err{color:var(--red);font-weight:500}
+.sum .call{font-size:1rem}
+.call a{display:inline-block;padding:10px 0;color:var(--ink);font-weight:500;text-underline-offset:4px}
 .none{padding:32px 20px;display:grid;justify-items:center;gap:12px;text-align:center}
 .none svg{width:112px;height:112px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.none p{font-size:18px;font-weight:500}
+.none p{font-size:1.125rem;font-weight:500}
 .none .btn-red{min-height:48px}
 .ticket [hidden]{display:none}
 
@@ -154,19 +165,19 @@ h2:focus{outline:0}
 .place{padding-top:56px}
 .map{position:relative;margin-top:20px;border-radius:var(--r-card);overflow:hidden;background:var(--cream)}
 .map img{width:100%;height:300px;object-fit:cover;object-position:56% 40%}
-.map .credit{position:absolute;right:0;top:0;padding:4px 8px;font-size:12px;line-height:16px;background:var(--cream);color:var(--ink);border-bottom-left-radius:8px}
+.map .credit{position:absolute;right:0;top:0;padding:4px 8px;font-size:0.75rem;line-height:1rem;background:var(--cream);color:var(--ink);border-bottom-left-radius:8px}
 .place-info{background:var(--green);padding:24px 20px;display:grid;gap:16px}
-.place-info h3{font-size:20px;line-height:1.3}
+.place-info h3{font-size:1.25rem;line-height:1.3}
 .place-info ul{list-style:none;display:grid;gap:12px}
 .place-info li{display:flex;gap:12px}
 .place-info .ico{margin-top:2px}
 
-.cookies{margin-top:24px;font-size:14px;color:var(--text2)}
+.cookies{margin-top:24px;font-size:0.875rem;color:var(--text2)}
 .cookies[hidden]{display:none}
 .cookies-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .btn-sm{min-height:44px;padding:8px 16px;border-radius:var(--r-ctl);background:var(--brown);color:var(--text)}
 .btn-sm:hover{background:var(--brown-h)}
-footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + var(--safe));font-size:14px}
+footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + var(--safe));font-size:0.875rem}
 .foot .wrap{display:grid;gap:8px}
 .foot a{display:inline-block;padding:12px 0;margin-right:20px;text-underline-offset:4px}
 
@@ -175,8 +186,8 @@ footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + v
 .bar.away{transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .bar-in{max-width:1200px;margin:0 auto;height:76px;padding:0 84px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
 .bar .info-t{display:flex;flex-direction:column;text-decoration:none;white-space:nowrap}
-.bar .info-t span{font-size:14px;line-height:20px;color:var(--text2)}
-.bar .info-t b{font-size:18px;line-height:24px;font-weight:500}
+.bar .info-t span{font-size:0.875rem;line-height:1.25rem;color:var(--text2)}
+.bar .info-t b{font-size:1.125rem;line-height:1.5rem;font-weight:500}
 .bar .btn-red{justify-self:center;width:100%;max-width:320px;padding:12px 8px}
 
 /* WhatsApp sempre no canto. A barra do pedido já deixa este espaço livre */
@@ -184,13 +195,19 @@ footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + v
 .wa svg{width:28px;height:28px;fill:currentColor}
 .wa:focus-visible{border-radius:50%}
 
+.toast{position:fixed;z-index:8;left:16px;right:84px;bottom:calc(88px + var(--safe));max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 4px 4px 16px;border-radius:var(--r-ctl);background:var(--text);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(12px);transition:transform .25s var(--ease),opacity .2s,visibility 0s .25s}
+.toast.show{opacity:1;visibility:visible;transform:none;transition:transform .25s var(--ease),opacity .2s,visibility 0s}
+.toast button{min-height:44px;padding:0 12px;font-weight:500;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.toast button[hidden]{display:none}
+
 /* Fim do pedido: a pizza se desenha e recebe o check */
 dialog{margin:auto;width:min(400px,calc(100% - 32px));border:0;border-radius:24px;padding:28px 24px;background:var(--text);color:var(--ink);text-align:center}
 dialog::backdrop{background:rgba(20,14,11,.8)}
 dialog[open]{animation:pop .5s var(--spring)}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
-dialog h2{font-size:24px}
+dialog h2{font-size:1.5rem}
 dialog p{margin-top:8px;color:var(--ink2)}
+dialog ol{margin:12px 0 0 20px;text-align:left;display:grid;gap:8px}
 dialog .acts{display:grid;gap:4px;margin-top:20px}
 dialog [hidden]{display:none}
 .draw{width:192px;height:192px;margin:0 auto 12px;display:block}
@@ -207,18 +224,20 @@ dialog [hidden]{display:none}
 @media (max-width:699px){.map img{width:1200px;max-width:none;height:320px;margin-left:calc(50% - 680px)}}
 /* o fundo mostra só a parte de baixo da foto: a pizza que gira não aparece repetida */
 @media (max-width:599px){.hero{background-size:auto 152%;background-position:30% 100%}}
-@media (max-width:379px){.brand{display:none}.ctl{width:116px}.ctl .step{grid-template-columns:44px 1fr 44px}.card{padding:12px;gap:10px;grid-template-columns:56px minmax(0,1fr)}.card .ph img{width:56px;height:56px}.card .foot{gap:4px}.price{font-size:16px}.sum .tot dd{font-size:26px}}
-@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h4{font-size:18px}}
+/* no celular a logo grande já abre a página: o topo fica livre para letras maiores */
+@media (max-width:479px){.brand{display:none}.nav a{font-size:14px}}
+@media (max-width:379px){.nav a{font-size:12px}.price small{font-size:.75rem}.ctl{width:116px}.ctl .step{grid-template-columns:44px 1fr 44px}.card{padding:12px;gap:10px;grid-template-columns:56px minmax(0,1fr)}.card .ph img{width:56px;height:56px}.card .foot{gap:4px}.price{font-size:1rem}.sum .tot dd{font-size:1.625rem}}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h4{font-size:1.125rem}}
 @media (min-width:760px){
   .deals{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}
   .deal{min-height:240px;padding:28px}
   .deal .food{width:300px;height:300px;margin-top:-150px;right:-60px}
-  .deal h3{font-size:22px;max-width:180px}
-  .deal .big{font-size:48px}
+  .deal h3{font-size:1.375rem;max-width:180px}
+  .deal .big{font-size:3rem}
   .nav a{font-size:14px;line-height:20px}
 }
 @media (min-width:1000px){
-  h2{font-size:32px}
+  h2{font-size:2rem}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .hero{padding:48px 16px 40px}
   .hero .spin{--d:480px;top:-70px;right:max(-60px,calc(50vw - 660px))}
