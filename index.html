@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pizzaria Brothers | Direção A: vitrine (protótipo)</title>
+<title>Pizzaria Brothers | Pizzas e esfihas na Vila Ema</title>
 <meta name="description" content="Pizzaria Brothers, Vila Ema, São Paulo. Pedido pelo WhatsApp (11) 2911-4070. Entrega em 60 minutos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,13 +35,13 @@
   <button class="spin" id="spin" type="button" aria-label="Girar a pizza"><i></i></button>
   <img class="seal" src="https://static.expressodelivery.com.br/uploads/images/65245/Expresso-Delivery_d79b145235b2eedd112a461c281348e5.webp" width="600" height="600" alt="Brothers, Pizzas e Esfihas">
   <div class="cta">
-    <a class="btn-red" href="#cardapio">FAZER PEDIDO</a>
+    <a class="btn-red" href="#cardapio">Fazer pedido</a>
     <a class="btn-ghost" href="https://wa.me/551129114070" target="_blank" rel="noopener">Chamar no WhatsApp</a>
   </div>
   <ul>
     <li><a href="tel:+551129114070"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>(11) 2911-4070</a></li>
     <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria+Brothers+Vila+Ema+Sao+Paulo" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Vila Ema, São Paulo</a></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min, tempo estimado de entrega</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Entrega em cerca de 60 min</li>
   </ul>
 </section>
 
@@ -49,15 +49,15 @@
     <aside class="promo" aria-labelledby="promoT">
       <div>
         <h2 id="promoT">Promoção de segunda a quarta</h2>
+        <small>Consulte as condições ao fazer o pedido</small>
       </div>
       <div class="prices">
-        <div class="p"><span>Esfihas salgadas e doces</span><b>R$ 14,99</b></div>
-        <div class="p"><span>Pizzas salgadas e doces</span><b>R$ 59,99</b></div>
+        <div class="p"><span>Esfihas salgadas e doces</span><b class="num">R$ 14,99</b></div>
+        <div class="p"><span>Pizzas salgadas e doces</span><b class="num">R$ 59,99</b></div>
       </div>
-      <small>Valor válido de segunda a quarta. [regras e condições a confirmar]</small>
     </aside>
 
-  <div class="notice" role="note"><span><b>Embalagem:</b> se quiser os produtos em embalagens individuais, as embalagens extras são cobradas.</span></div>
+  <div class="notice" role="note">Embalagens individuais são cobradas à parte</div>
 
   <main id="cardapio">
     <nav class="cats" id="cats" aria-label="Categorias do cardápio"></nav>
@@ -71,28 +71,27 @@
   <section class="bag" id="sacola" aria-labelledby="bagT">
     <h2 id="bagT">Sua sacola</h2>
     <ul id="bagList"></ul>
-    <p class="empty" id="bagNone">Sua sacola está vazia. Escolha um item do cardápio.</p>
+    <p class="empty" id="bagNone">Sua sacola está vazia</p>
   </section>
 
   <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies">
     <div class="cookies-in">
-      <span>Cookies essenciais para a sacola. <a href="#">Privacidade [link a confirmar]</a></span>
-      <button class="btn-sm" id="cookieOk" type="button">Só essenciais</button>
+      <span>Usamos só cookies essenciais, para guardar sua sacola</span>
+      <button class="btn-sm" id="cookieOk" type="button">Entendi</button>
     </div>
   </div>
 
   <footer class="foot">
-    <p>Pizzaria Brothers · Vila Ema, São Paulo · [endereço completo]</p>
-    <p>Telefones: (11) 2911-4070 · (11) 4108-0056 · (11) 4107-7327. WhatsApp: [número a confirmar]</p>
-    <p>Funcionamento: [horário a confirmar]</p>
-    <p>Preços dos itens são "a partir de", lidos do cardápio da loja. "Foto ilustrativa" = foto genérica de pizza.</p>
+    <p>Pizzaria Brothers, Vila Ema, São Paulo</p>
+    <p><a href="tel:+551129114070">(11) 2911-4070</a><a href="tel:+551141080056">(11) 4108-0056</a><a href="tel:+551141077327">(11) 4107-7327</a></p>
+    <p>Preços a partir de. Algumas fotos são ilustrativas.</p>
   </footer>
 </div>
 
 <div class="bar" role="region" aria-label="Sacola">
   <div class="bar-in">
     <a class="info-t" href="#sacola" id="barInfo"><span id="bbQty">0 itens na sacola</span><b class="num" id="bbTotal">R$ 0,00</b></a>
-    <button class="btn-red" type="button" data-order>FAZER PEDIDO</button>
+    <button class="btn-red" type="button" data-order>Fazer pedido</button>
   </div>
 </div>
 

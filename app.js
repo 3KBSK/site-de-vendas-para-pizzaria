@@ -12,10 +12,10 @@
     calzones: BASE + "imagens/backgrounds/467652/Expresso-Delivery_403d512abd6c25c00b8470feadcca78f.jpg"
   };
   var CATS = [
-    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande. Preço \"a partir de\", lido do cardápio da loja.", size:"Tamanho: grande"},
-    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço por unidade, \"a partir de\", lido do cardápio. Promoção de segunda a quarta: R$ 14,99.", size:"Unidade"},
-    {id:"bebidas", label:"Bebidas",                note:"Itens desta categoria ainda não foram carregados.", size:""},
-    {id:"calzones",label:"Calzones",               note:"Itens desta categoria ainda não foram carregados.", size:""}
+    {id:"pizzas",  label:"Pizzas Grande Salgadas", note:"Tamanho grande. Algumas fotos são ilustrativas.", size:"Tamanho: grande"},
+    {id:"esfihas", label:"Esfihas Salgadas",       note:"Preço por unidade. De segunda a quarta, R$\u00a014,99. Algumas fotos são ilustrativas.", size:"Unidade"},
+    {id:"bebidas", label:"Bebidas",                note:"", size:""},
+    {id:"calzones",label:"Calzones",               note:"", size:""}
   ];
   var ITEMS = {
     pizzas: [
@@ -67,7 +67,7 @@
     return '<article class="card' + (gen ? ' gen' : '') + '"><div class="ph"><img src="' + it.img + '" alt="' + esc(it.name) + '" loading="lazy">' +
       '</div>' +
       '<div class="body"><h3>' + esc(it.name) + '</h3><p class="desc">' + esc(it.desc) + '</p>' +
-      (m.size ? '<p class="size">' + esc(m.size) + (gen ? '. Foto ilustrativa' : '') + '</p>' : '') +
+      (st.q.trim() ? '<p class="size">' + esc(m.label) + '</p>' : '') +
       '<div class="foot"><span class="price num"><small>A partir de</small>' + fmt(it.price) + '</span>' +
       '<button class="add' + (qty ? ' on' : '') + '" type="button" data-add="' + id + '" aria-label="Adicionar ' + esc(it.name) + ' à sacola">Adicionar' + (qty ? ' (' + qty + ')' : '') + '</button></div></div></article>';
   }
@@ -79,15 +79,15 @@
         if ((it.name + " " + it.desc).toLowerCase().indexOf(q) !== -1) hits.push(card(c + ":" + i, it, c));
       }); });
       $("#secT").textContent = "Resultado da busca";
-      $("#secN").textContent = hits.length + " item(ns) encontrado(s).";
-      list.innerHTML = hits.length ? hits.join("") : '<p class="empty">Nenhum item para "' + esc(st.q) + '".</p>';
+      $("#secN").textContent = hits.length + (hits.length === 1 ? " item encontrado" : " itens encontrados");
+      list.innerHTML = hits.length ? hits.join("") : '<p class="empty">Nenhum item para "' + esc(st.q) + '"</p>';
       return;
     }
     var m = metaOf(st.cat), items = ITEMS[st.cat];
     $("#secT").textContent = m.label;
     $("#secN").textContent = m.note;
     list.innerHTML = items.length ? items.map(function(it, i){ return card(st.cat + ":" + i, it, st.cat); }).join("")
-      : '<p class="empty">Itens desta categoria ainda não foram carregados. [a carregar do cardápio]</p>';
+      : '<p class="empty"><a href="' + WA + '" target="_blank" rel="noopener">Consulte as opções pelo WhatsApp</a></p>';
   }
   function renderBar(){
     var t = totals(), label = t.qty + (t.qty === 1 ? " item na sacola" : " itens na sacola");
@@ -128,7 +128,7 @@
     var t = totals(); if (!t.qty) { document.querySelector("#cardapio").scrollIntoView(); return; }
     var body = t.lines.map(function(l){ return l.n + "x " + l.f.item.name + " (" + (metaOf(l.f.cat).size || metaOf(l.f.cat).label) + ") - " + fmt(l.f.item.price * l.n); }).join("\n");
     // Abre o WhatsApp com o resumo; quem envia é o cliente. [fluxo a confirmar com o dono]
-    window.open(WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\n[endereço de entrega]"), "_blank", "noopener");
+    window.open(WA + "?text=" + encodeURIComponent("Olá! Quero pedir:\n" + body + "\nTotal: " + fmt(t.sum) + "\nEndereço de entrega: "), "_blank", "noopener");
   });
 
   var ck = $("#cookies");
