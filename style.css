@@ -194,6 +194,13 @@ footer.foot{margin-top:48px;background:var(--green);padding:32px 0 calc(96px + v
 .wa{position:fixed;z-index:7;right:16px;bottom:calc(12px + var(--safe));width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--live);color:var(--on-live);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .wa svg{width:28px;height:28px;fill:currentColor}
 .wa:focus-visible{border-radius:50%}
+/* elástico: salta ao abrir a página, estica no toque e dá um puxãozinho a cada 10 s para ser notado.
+   Usa "scale" na animação e "transform" no toque, para um não anular o outro */
+.wa{animation:wa-in .9s var(--spring) .6s backwards,wa-tug 10s linear 5s infinite}
+.wa:active{transform:scale(1.18,.78)}
+@media (hover:hover){.wa:hover{transform:scale(1.1)}.wa:hover:active{transform:scale(1.18,.78)}}
+@keyframes wa-in{from{scale:0}}
+@keyframes wa-tug{0%,91%,100%{scale:1}92.5%{scale:1.16 .84}94%{scale:.9 1.12}95.5%{scale:1.07 .94}97%{scale:.97 1.03}98.5%{scale:1.01 .99}}
 
 .toast{position:fixed;z-index:8;left:16px;right:84px;bottom:calc(88px + var(--safe));max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 4px 4px 16px;border-radius:var(--r-ctl);background:var(--text);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(12px);transition:transform .25s var(--ease),opacity .2s,visibility 0s .25s}
 .toast.show{opacity:1;visibility:visible;transform:none;transition:transform .25s var(--ease),opacity .2s,visibility 0s}
